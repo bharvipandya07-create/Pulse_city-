@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PulseCity helps young people discover lively local events." />
+    <title>PulseCity | Find your next plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
+
+    <header class="site-header container">
+      <a class="logo" href="#top" aria-label="PulseCity home"><span>✦</span> pulse<span>city</span></a>
+      <div class="header-actions">
+        <p class="saved-count" aria-live="polite"><span aria-hidden="true">♥</span> <b id="saved-count">0</b> saved</p>
+        <button class="button button-small" id="open-modal" type="button">+ Post an event</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container" aria-labelledby="hero-title">
+        <p class="kicker">THE WEEKEND IS CALLING</p>
+        <h1 id="hero-title">Your city. Your <em>vibe.</em></h1>
+        <p class="hero-copy">Fresh plans, low-key hangs, and local experiences worth showing up for.</p>
+        <div class="hero-controls glass-panel">
+          <label class="city-control" for="city-select"><span aria-hidden="true">⌖</span> City
+            <select id="city-select" aria-label="Choose a city">
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Delhi">Delhi</option>
+            </select>
+          </label>
+          <label class="search-control" for="search-input"><span aria-hidden="true">⌕</span><span class="sr-only">Search events</span>
+            <input id="search-input" type="search" placeholder="Search events, venues or areas" autocomplete="off" />
+          </label>
+        </div>
+      </section>
+
+      <section class="container weather-card glass-panel" aria-labelledby="weather-title">
+        <div class="weather-icon" id="weather-icon" aria-hidden="true">☀</div>
+        <div>
+          <p class="section-label">WEEKEND OUTING WEATHER</p>
+          <h2 id="weather-title">Checking the forecast…</h2>
+          <p id="weather-detail">Getting a live update for Ahmedabad.</p>
+        </div>
+        <span class="weather-live"><i></i> LIVE</span>
+      </section>
+
+      <section class="events-section container" aria-labelledby="events-heading">
+        <div class="section-top">
+          <div>
+            <p class="section-label">FIND YOUR PLAN</p>
+            <h2 id="events-heading">Happening in <span id="current-city">Ahmedabad</span></h2>
+          </div>
+          <p id="event-count" class="event-count" aria-live="polite"></p>
+        </div>
+
+        <div class="filter-row" id="filter-row" aria-label="Event categories">
+          <button class="filter active" type="button" data-category="All">All</button>
+          <button class="filter" type="button" data-category="Gaming & Arcades">Gaming & Arcades</button>
+          <button class="filter" type="button" data-category="Food & Cafes">Food & Cafes</button>
+          <button class="filter" type="button" data-category="Live Music">Live Music</button>
+          <button class="filter" type="button" data-category="Art & Workshops">Art & Workshops</button>
+          <button class="filter" type="button" data-category="Free Entry">Free Entry</button>
+        </div>
+
+        <div id="events-grid" class="events-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <span aria-hidden="true">⌁</span>
+          <h3>No matching plans yet</h3>
+          <p>Try a different search or post the first event for this city.</p>
+          <button class="button" type="button" data-open-modal>Post an event</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container"><span>✦</span> Made for local discovery. Weather powered by Open-Meteo.</footer>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="presentation">
+      <section class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="close-modal" class="close-modal" type="button" aria-label="Close form">×</button>
+        <p class="kicker">SHARE THE GOOD STUFF</p>
+        <h2 id="modal-title">Post a local event</h2>
+        <p>Share a safe, teen-friendly plan with your city.</p>
+        <form id="event-form">
+          <div class="form-grid">
+            <label>Event name<input name="title" type="text" placeholder="e.g. Sunset Sketch Club" required maxlength="70" /></label>
+            <label>City<select name="city" id="form-city" required><option>Ahmedabad</option><option>Mumbai</option><option>Bangalore</option><option>Delhi</option></select></label>
+            <label>Category<select name="category" required><option>Gaming & Arcades</option><option>Food & Cafes</option><option>Live Music</option><option>Art & Workshops</option><option>Free Entry</option></select></label>
+            <label>Badge<select name="badge" required><option>Teen Friendly</option><option>Under ₹500</option><option>Free</option></select></label>
+            <label>Date & time<input name="date" type="text" placeholder="Sat, 5:00 PM" required maxlength="40" /></label>
+            <label>Venue / neighbourhood<input name="venue" type="text" placeholder="e.g. Sindhu Bhavan Road" required maxlength="80" /></label>
+          </div>
+          <button class="button form-submit" type="submit">Add event to PulseCity <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
